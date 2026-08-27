@@ -1,0 +1,15 @@
+node_modules/
+.trae-html-share-packages/
+.DS_Store
+
+# iOS 构建产物
+ios/App/build/
+ios/App/Pods/
+ios/App/output/
+build/
+*.ipa
+*.xcarchive
+DerivedData/
+
+# 本地预览
+*.log

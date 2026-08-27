@@ -1,0 +1,9 @@
+{
+  "appId": "com.zhesi.app",
+  "appName": "哲思",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#f4ecd6"
+  }
+}
