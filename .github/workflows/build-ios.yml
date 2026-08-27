@@ -49,9 +49,12 @@ jobs:
       - name: 打包免签名 IPA(直接 zip,可被 Sideloadly/AltStore 重签)
         if: steps.signing.outputs.mode == 'unsigned'
         run: |
+          set -e
+          APP=$(ls -d build/App.xcarchive/Products/Applications/*.app | head -1)
+          echo "App bundle: $APP"
           mkdir -p build/payload/Payload
-          cp -R build/App.xcarchive/Products/Applications/*.app build/payload/Payload/
-          cd build/payload && zip -qry "../哲思-unsigned.ipa" Payload
+          cp -R "$APP" build/payload/Payload/
+          ( cd build/payload && zip -qry "../哲思-unsigned.ipa" Payload )
           ls -lh build/*.ipa
 
       # ---------- App Store 签名构建 ----------
