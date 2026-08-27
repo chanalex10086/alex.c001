@@ -46,25 +46,13 @@ jobs:
             -archivePath build/App.xcarchive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
 
-      - name: 导出免签名 IPA
+      - name: 打包免签名 IPA(直接 zip,可被 Sideloadly/AltStore 重签)
         if: steps.signing.outputs.mode == 'unsigned'
         run: |
-          cat > ExportOptions.plist <<EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <plist version="1.0">
-          <dict>
-            <key>method</key><string>development</string>
-            <key>signingStyle</key><string>manual</string>
-            <key>compileBitcode</key><false/>
-          </dict>
-          </plist>
-          EOF
-          xcodebuild -exportArchive \
-            -archivePath build/App.xcarchive \
-            -exportPath build/export \
-            -exportOptionsPlist ExportOptions.plist \
-            CODE_SIGNING_ALLOWED=NO
-          mv build/export/App.ipa "build/哲思-unsigned.ipa" 2>/dev/null || mv build/export/*.ipa "build/哲思-unsigned.ipa"
+          mkdir -p build/payload/Payload
+          cp -R build/App.xcarchive/Products/Applications/*.app build/payload/Payload/
+          cd build/payload && zip -qry "../哲思-unsigned.ipa" Payload
+          ls -lh build/*.ipa
 
       # ---------- App Store 签名构建 ----------
       - name: 导入分发证书与描述文件
